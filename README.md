@@ -47,3 +47,5 @@ Clone [workflows](https://github.com/pimlock-dev-openshell/workflows) next to th
 ```
 
 The compatibility check redacts and denies terms through a local test upstream in a sandbox. See [test/compat.sh](test/compat.sh).
+
+This line tests the DCO check and will not merge.
