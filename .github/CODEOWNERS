@@ -1,1 +1,3 @@
 * @pimlock-dev-openshell/content-guard-maintainers
+# CI runs on the organization's runners and holds its tokens.
+/.github/ @pimlock-dev-openshell/core-maintainers
