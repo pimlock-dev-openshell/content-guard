@@ -1,10 +1,8 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-# Metadata the shared workflows read. The community index repeats name, kind,
-# and language, and its daily check fails when they disagree.
+# Metadata the shared workflows read. The community index repeats the name,
+# and its daily check fails when they disagree.
 name = "content-guard"
-kind = "supervisor-middleware"
-language = "rust"
 # Port the container serves gRPC on.
 port = 50051
