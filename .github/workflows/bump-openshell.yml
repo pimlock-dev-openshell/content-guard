@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Open a pull request that pins a new OpenShell release. The community
+# repository's scripts/bump-all.sh dispatches it in every extension.
+
+name: Bump OpenShell
+
+on:
+  workflow_dispatch:
+    inputs:
+      openshell-version:
+        description: OpenShell release to pin, such as 0.1.13.
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  bump:
+    uses: pimlock-dev-openshell/workflows/.github/workflows/bump-openshell.yml@main
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    with:
+      openshell-version: ${{ inputs.openshell-version }}

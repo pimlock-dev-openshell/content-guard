@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Sample sandbox policy that attaches the content guard to one host. Replace
+# api.example.com and the terms with your own.
+version: 1
+
+network_middlewares:
+  content-guard:
+    name: Content guard
+    # The registration name in the gateway configuration.
+    middleware: content-guard
+    order: 10
+    config:
+      # redact replaces matches; deny blocks the message.
+      mode: redact
+      terms:
+        - internal-only
+      replacement: "[FILTERED]"
+    on_error: fail_closed
+    endpoints:
+      include:
+        - api.example.com
+
+network_policies:
+  example-api:
+    name: Example API
+    endpoints:
+      - host: api.example.com
+        port: 443
+        protocol: rest
+        rules:
+          - allow:
+              method: POST
+              path: /v1/messages
+    binaries:
+      - path: /usr/bin/curl

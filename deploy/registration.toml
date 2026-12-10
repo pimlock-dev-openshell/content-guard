@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Gateway registration for the content guard. Add it to the gateway's
+# configuration with grpc_endpoint set to the service's address, then restart
+# the gateway. Policies attach it by this name.
+[[openshell.supervisor.middleware]]
+name = "content-guard"
+grpc_endpoint = "${ENDPOINT}"
+allow_insecure_transport = true
+max_payload_bytes = 262144
+timeout = "500ms"

@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      openshell-version:
+        description: OpenShell release to test against. Empty uses .openshell-version.
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dco:
+    uses: pimlock-dev-openshell/workflows/.github/workflows/dco.yml@main
+
+  ci:
+    uses: pimlock-dev-openshell/workflows/.github/workflows/extension-ci.yml@main
+    with:
+      openshell-version: ${{ inputs.openshell-version || '' }}

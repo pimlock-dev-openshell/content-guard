@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Release the next vX.Y.N from main. Run it from the Actions tab.
+
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: pimlock-dev-openshell/workflows/.github/workflows/extension-release.yml@main
+    permissions:
+      contents: write
+      packages: write

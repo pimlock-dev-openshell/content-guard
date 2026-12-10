@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Compatibility test policy: the guard covers the test upstream on the host.
+# test/compat.sh fills in ${UPSTREAM_PORT} and derives the deny-mode variant.
+version: 1
+
+network_middlewares:
+  content-guard:
+    name: Content guard
+    middleware: content-guard
+    order: 10
+    config:
+      mode: redact
+      terms:
+        - prototype-secret
+        - internal-only
+      replacement: "[FILTERED]"
+    on_error: fail_closed
+    endpoints:
+      include:
+        - host.openshell.internal
+
+network_policies:
+  upstream:
+    name: Test upstream
+    endpoints:
+      - host: host.openshell.internal
+        port: ${UPSTREAM_PORT}
+        protocol: rest
+        rules:
+          - allow:
+              method: GET
+              path: /clean
+          - allow:
+              method: GET
+              path: /sensitive
+          - allow:
+              method: POST
+              path: /inspect
+    binaries:
+      - path: /usr/bin/curl
